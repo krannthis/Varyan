@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%2790%27 font-size=%2790%27%3E🏠%3C/text%3E%3C/svg%3E">
+<title>VARYAN: Discover. Verify. Own.</title>
+<link rel="stylesheet" href="styles.css"></head><body>
+<div class="top">
+ <div class="brand"><div class="logo">V</div><b>VARYAN</b><small>Discover. Verify. Own.</small></div>
+ <div class="chips nav" id="nav"></div>
+ <div class="chips" id="areas"></div>
+</div>
+<main id="view"></main>
+<dialog id="dlg"><form method="dialog" id="f">
+ <h2>Add a property</h2>
+ <label>Title<input name="t" required placeholder="3BHK apartment, gated community"></label>
+ <label>Area<select name="a" id="fa"></select></label>
+ <label>Listing<select name="m"><option value="buy">For sale</option><option value="rent">For rent</option></select></label>
+ <label>Price in ₹<input name="p" type="number" min="1" required></label>
+ <label>Size in sq ft<input name="s" type="number" min="1" required></label>
+ <label>Photos (up to 4)<input id="ph" type="file" accept="image/*" multiple></label>
+ <div class="btns"><button type="button" id="cx">Cancel</button><button class="p btn" style="color:var(--accf);background:var(--acc)">Add listing</button></div>
+</form></dialog>
+<dialog id="dlb"><form method="dialog" id="fb">
+ <h2>Add your business</h2>
+ <label>Business or professional name<input name="n" required maxlength="80"></label>
+ <label>Category<select name="c" id="bc"></select></label>
+ <label>Area<select name="a" id="ba"></select></label>
+ <label>Pincode<input name="pin" required inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="500075"></label>
+ <label>Phone<input name="ph" type="tel" required maxlength="16" placeholder="+91 98765 43210"></label>
+ <div class="btns"><button type="button" id="cb">Cancel</button><button class="p btn" style="color:var(--accf);background:var(--acc)">Add</button></div>
+</form></dialog>
+<script src="app.js"></script></body></html>
