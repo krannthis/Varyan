@@ -3,6 +3,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>VARYAN: Discover. Verify. Own.</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
 :root{box-sizing:border-box;--bg:#f1f3f9;--card:#fff;--ink:#151a3a;--mute:#5d6483;--line:#dde1ee;--acc:#3a3fd1;--accf:#fff;--ok:#0d7a55;--tag:#e6e8f8;--hero:#151a3a;--herof:#fff}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1022;--card:#161b38;--ink:#eceefb;--mute:#9ba2c6;--line:#283058;--acc:#8c90ff;--accf:#0d1022;--ok:#4cd6a2;--tag:#222a56;--hero:#1d2350;--herof:#fff}}
@@ -11,7 +13,7 @@ html{scroll-padding-top:env(safe-area-inset-top,0px);-webkit-text-size-adjust:10
 body{margin:0;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);background:var(--bg);color:var(--ink);font:16px/1.45 "Inter Variable",Inter,-apple-system,"SF Pro Text",system-ui,sans-serif;font-feature-settings:"cv11","ss01"}
 .top{position:sticky;top:0;background:var(--bg);z-index:5;border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:10px;padding:10px 16px 4px}
-.logo{width:30px;height:30px;border-radius:8px;background:var(--acc);color:var(--accf);display:grid;place-items:center;font-weight:800}
+.logo{width:30px;height:30px;display:block;line-height:0}.logo svg{width:100%;height:100%;display:block}
 .brand b{letter-spacing:3px;font-size:17px}.brand small{color:var(--mute);margin-left:auto;font-size:12px}
 .accb{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;padding:5px 12px;font:inherit;font-size:13px}
 @media(max-width:430px){.brand small{display:none}.accb{margin-left:auto}}
@@ -62,7 +64,7 @@ input,select{font-size:16px}
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 </style></head><body>
 <div class="top">
- <div class="brand"><div class="logo">V</div><b>VARYAN</b><small>Discover. Verify. Own.</small><button class="accb" id="acc">Sign in</button></div>
+ <div class="brand"><div class="logo"><svg viewBox="0 0 120 120" width="30" height="30" role="img" aria-label="VARYAN"><rect width="120" height="120" rx="28" fill="#3a3fd1"/><path d="M60 106 C34 78 30 62 30 50 a30 30 0 0 1 60 0 c0 12 -4 28 -30 56 Z" fill="#fff"/><path d="M46 50 L57 62 L76 38" stroke="#0d7a55" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></div><b>VARYAN</b><small>Discover. Verify. Own.</small><button class="accb" id="acc">Sign in</button></div>
  <div class="chips nav" id="nav"></div>
  <div class="chips" id="areas"></div>
  <div style="padding:0 16px 8px"><select id="pinsel" aria-label="Choose an area or Hyderabad pincode" style="width:100%;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 12px"></select></div>

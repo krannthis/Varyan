@@ -37,7 +37,7 @@ if (!configured) {
   function buildDialog() {
     dlg = document.createElement("dialog");
     dlg.id = "dlogin";
-    dlg.innerHTML = `<div class="lgwrap"><div class="lgside"><div class="lgbrand"><span class="logo">V</span><b>VARYAN</b></div>
+    dlg.innerHTML = `<div class="lgwrap"><div class="lgside"><div class="lgbrand"><span class="logo" style="width:36px;height:36px"><svg viewBox="0 0 120 120"  role="img" aria-label="VARYAN"><rect width="120" height="120" rx="28" fill="#3a3fd1"/><path d="M60 106 C34 78 30 62 30 50 a30 30 0 0 1 60 0 c0 12 -4 28 -30 56 Z" fill="#fff"/><path d="M46 50 L57 62 L76 38" stroke="#0d7a55" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span><b>VARYAN</b></div>
       <h1>Discover. Verify. Own.</h1><p>Verified listings, local government offices and construction costs in one place.</p></div>
       <form method="dialog" id="lgf" class="lgmain">
       <h2 id="lgt">Sign in to VARYAN</h2>

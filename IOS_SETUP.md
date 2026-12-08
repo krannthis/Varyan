@@ -39,7 +39,7 @@ npm run ios        # opens Xcode
 3. Add the **URL scheme** needed by phone sign-in: open the plist, copy `REVERSED_CLIENT_ID`, then App target > Info > URL Types > add it.
 4. Info.plist: add `NSPhotoLibraryUsageDescription` ("Add photos to your property listings") and `NSCameraUsageDescription` ("Take photos for your listings").
 5. For push-based phone verification on a real device, enable **Push Notifications** and **Background Modes > Remote notifications**, and upload an APNs key in Firebase (Project settings > Cloud Messaging). Without this, iOS falls back to a reCAPTCHA step.
-6. Add an app icon (1024x1024) in Assets.
+6. App icon: the finished 1024x1024 icon is in assets/icon-only.png. After step 30 (cap add ios), run: npx @capacitor/assets generate --ios (it fills the AppIcon set in Xcode Assets). Otherwise drag assets/icon-only.png into AppIcon in Assets.
 
 If no Mac is available, a cloud build service such as Codemagic can build and upload the app. You still need the Apple developer account.
 
