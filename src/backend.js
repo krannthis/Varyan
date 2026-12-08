@@ -37,7 +37,9 @@ if (!configured) {
   function buildDialog() {
     dlg = document.createElement("dialog");
     dlg.id = "dlogin";
-    dlg.innerHTML = `<form method="dialog" id="lgf" style="display:block">
+    dlg.innerHTML = `<div class="lgwrap"><div class="lgside"><div class="lgbrand"><span class="logo">V</span><b>VARYAN</b></div>
+      <h1>Discover. Verify. Own.</h1><p>Verified listings, local government offices and construction costs in one place.</p></div>
+      <form method="dialog" id="lgf" class="lgmain">
       <h2 id="lgt">Sign in to VARYAN</h2>
       <p class="meta" id="lgm">Enter your mobile number. We will text you a 6-digit code.</p>
       <label>Mobile number<input id="lgp" type="tel" inputmode="tel" autocomplete="tel" value="+91 " maxlength="18"></label>
@@ -46,7 +48,7 @@ if (!configured) {
       <div id="rc"></div>
       <div class="btns"><button type="button" id="lgx">Cancel</button><button type="button" id="lgs" style="color:var(--accf);background:var(--acc)">Send code</button></div>
       <p class="note">By signing in you agree to the Terms and Privacy Policy in the Account screen.</p>
-    </form>`;
+    </form></div>`;
     document.body.appendChild(dlg);
   }
 
