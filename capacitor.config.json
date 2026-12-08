@@ -1,0 +1,11 @@
+{
+  "appId": "in.varyan.app",
+  "appName": "VARYAN",
+  "webDir": "dist",
+  "plugins": {
+    "FirebaseAuthentication": {
+      "skipNativeAuth": true,
+      "providers": ["phone"]
+    }
+  }
+}

@@ -1,0 +1,68 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signed() { return request.auth != null; }
+    function isAdmin() { return signed() && exists(/databases/$(database)/documents/admins/$(request.auth.uid)); }
+    function mine() { return signed() && resource.data.owner == request.auth.uid; }
+    function onlyAsksVerification() {
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly(['st']) && request.resource.data.st == 'pending';
+    }
+
+    // Admins are added by hand in the Firebase console (document id = user uid). Nobody can write here from the app.
+    match /admins/{uid} {
+      allow read: if signed() && request.auth.uid == uid;
+      allow write: if false;
+    }
+
+    match /listings/{id} {
+      allow read: if true;
+      allow create: if signed() && request.resource.data.owner == request.auth.uid && request.resource.data.v == false;
+      allow update: if isAdmin() || (mine() && onlyAsksVerification());
+      allow delete: if isAdmin() || mine();
+    }
+
+    match /dealers/{id} {
+      allow read: if true;
+      allow create: if signed() && request.resource.data.owner == request.auth.uid && request.resource.data.v == false;
+      allow update: if isAdmin();
+      allow delete: if isAdmin() || mine();
+      match /items/{item} {
+        allow read: if true;
+        allow create: if signed() && (get(/databases/$(database)/documents/dealers/$(id)).data.owner == request.auth.uid || isAdmin());
+        allow update, delete: if signed() && (get(/databases/$(database)/documents/dealers/$(id)).data.owner == request.auth.uid || isAdmin());
+      }
+    }
+
+    match /entries/{id} {
+      allow read: if true;
+      allow create: if signed() && request.resource.data.owner == request.auth.uid;
+      allow delete: if isAdmin() || mine();
+    }
+
+    match /tiles/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /ratings/{rid} {
+      allow read: if true;
+      allow create, update: if signed()
+        && request.resource.data.u == request.auth.uid
+        && request.resource.data.s is int && request.resource.data.s >= 1 && request.resource.data.s <= 5
+        && rid == request.resource.data.k + '_' + request.auth.uid;
+      allow delete: if signed() && resource.data.u == request.auth.uid;
+    }
+
+    // Reports from users (Apple guideline 1.2). Only admins read them, in the console or a future admin screen.
+    match /reports/{id} {
+      allow create: if signed() && request.resource.data.by == request.auth.uid;
+      allow read: if isAdmin();
+      allow update, delete: if isAdmin();
+    }
+
+    // Per-user private data: favourites, checklist ticks, blocked users.
+    match /data/users/{uid}/{docId} {
+      allow read, write: if signed() && request.auth.uid == uid;
+    }
+  }
+}

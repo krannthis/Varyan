@@ -1,13 +1,62 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%2790%27 font-size=%2790%27%3E🏠%3C/text%3E%3C/svg%3E">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <title>VARYAN: Discover. Verify. Own.</title>
-<link rel="stylesheet" href="styles.css"></head><body>
+<style>
+:root{box-sizing:border-box;--bg:#f1f3f9;--card:#fff;--ink:#151a3a;--mute:#5d6483;--line:#dde1ee;--acc:#3a3fd1;--accf:#fff;--ok:#0d7a55;--tag:#e6e8f8;--hero:#151a3a;--herof:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1022;--card:#161b38;--ink:#eceefb;--mute:#9ba2c6;--line:#283058;--acc:#8c90ff;--accf:#0d1022;--ok:#4cd6a2;--tag:#222a56;--hero:#1d2350;--herof:#fff}}
+:root[data-theme="dark"]{--bg:#0d1022;--card:#161b38;--ink:#eceefb;--mute:#9ba2c6;--line:#283058;--acc:#8c90ff;--accf:#0d1022;--ok:#4cd6a2;--tag:#222a56;--hero:#1d2350;--herof:#fff}
+html{scroll-padding-top:env(safe-area-inset-top,0px);-webkit-text-size-adjust:100%}*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,"SF Pro Text","Avenir Next",system-ui,sans-serif}
+.top{position:sticky;top:0;background:var(--bg);z-index:5;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;padding:10px 16px 4px}
+.logo{width:30px;height:30px;border-radius:8px;background:var(--acc);color:var(--accf);display:grid;place-items:center;font-weight:800}
+.brand b{letter-spacing:3px;font-size:17px}.brand small{color:var(--mute);margin-left:auto;font-size:12px}
+.accb{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;padding:5px 12px;font:inherit;font-size:13px}
+@media(max-width:430px){.brand small{display:none}.accb{margin-left:auto}}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:6px 16px;scrollbar-width:none}
+.chips button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:18px;padding:7px 13px;font:inherit;font-size:14px}
+.chips button[aria-pressed=true]{background:var(--acc);color:var(--accf);border-color:var(--acc)}
+.chips.nav button{border-radius:8px}
+main{max-width:680px;margin:0 auto;padding:14px 16px 40px;display:grid;gap:12px}
+.hero{background:var(--hero);color:var(--herof);border-radius:18px;padding:22px 18px}
+.hero small{opacity:.7;letter-spacing:1.5px;font-size:12px}
+.hero h1{font-size:28px;line-height:1.15;margin:8px 0;letter-spacing:-.5px}
+.hero p{margin:0 0 14px;opacity:.85}
+.btn{border:0;border-radius:10px;background:var(--acc);color:var(--accf);padding:11px 16px;font:inherit;font-weight:600}
+.hero .btn{background:#fff;color:#151a3a}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.stat b{font-size:24px;display:block}.meta,.stat span{color:var(--mute);font-size:14px}
+h2{font-size:18px;margin:8px 0 0;display:flex;justify-content:space-between;align-items:baseline}
+h2 button{border:0;background:none;color:var(--acc);font:inherit;font-size:14px}
+.svc{display:flex;gap:12px;align-items:center;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.svc i{font-style:normal;font-size:22px;width:42px;height:42px;border-radius:10px;background:var(--tag);display:grid;place-items:center;flex:none}
+.svc em{font-style:normal;color:var(--acc);font-size:13px;font-weight:600}
+.price{font-size:20px;font-weight:700}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.tag{background:var(--tag);border-radius:6px;padding:2px 8px;font-size:13px}.tag.ok{color:var(--ok)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.btns a,.btns button{flex:1 1 76px;text-align:center;text-decoration:none;border-radius:10px;padding:10px;font:inherit;font-size:14px;border:1px solid var(--acc);color:var(--acc);background:none}
+.btns a.p{background:var(--acc);color:var(--accf)}
+.btns .sm{flex:0 1 auto;border-color:var(--line);color:var(--mute);font-size:13px;padding:6px 10px}
+.empty{text-align:center;color:var(--mute);padding:36px 10px}
+.note{font-size:13px;color:var(--mute);text-align:center}
+.sub{display:flex;gap:8px}.sub button{border:0;background:none;color:var(--mute);font:inherit;padding:2px 8px;border-bottom:2px solid transparent}.sub button[aria-pressed=true]{color:var(--ink);border-color:var(--acc)}
+dialog{border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);width:min(92vw,420px);padding:18px;max-height:88vh;overflow:auto}
+.ph{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:-14px -14px 10px;border-radius:14px 14px 0 0;scrollbar-width:none}.ph img,.ph div{flex:0 0 100%;height:190px;object-fit:cover;scroll-snap-align:start;background:var(--tag)}
+dialog::backdrop{background:#0008}
+dialog label{display:block;font-size:14px;color:var(--mute);margin-top:10px}
+dialog input,dialog select{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px;margin-top:3px}
+input,select{font-size:16px}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+</style></head><body>
 <div class="top">
- <div class="brand"><div class="logo">V</div><b>VARYAN</b><small>Discover. Verify. Own.</small></div>
+ <div class="brand"><div class="logo">V</div><b>VARYAN</b><small>Discover. Verify. Own.</small><button class="accb" id="acc">Sign in</button></div>
  <div class="chips nav" id="nav"></div>
  <div class="chips" id="areas"></div>
+ <div style="padding:0 16px 8px"><select id="pinsel" aria-label="Choose an area or Hyderabad pincode" style="width:100%;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 12px"></select></div>
 </div>
 <main id="view"></main>
 <dialog id="dlg"><form method="dialog" id="f">
@@ -29,4 +78,11 @@
  <label>Phone<input name="ph" type="tel" required maxlength="16" placeholder="+91 98765 43210"></label>
  <div class="btns"><button type="button" id="cb">Cancel</button><button class="p btn" style="color:var(--accf);background:var(--acc)">Add</button></div>
 </form></dialog>
-<script src="app.js"></script></body></html>
+<dialog id="dck"><h2>Documents checklist</h2><div class="sub" id="cks" style="margin:10px 0"></div><p class="meta" id="ckp"></p><div id="ckb"></div><p class="note">General guide for Telangana. Ask a property lawyer to verify the originals before you pay.</p><div class="btns"><button type="button" id="ckc">Close</button></div></dialog>
+<dialog id="drt"><h2 id="rtn">Rate</h2><div id="rts" style="display:flex;gap:6px;margin:10px 0"></div><p class="meta">Tap a star. You can change your rating later.</p><div class="btns"><button type="button" id="rtx">Cancel</button><button type="button" id="rtv" class="p btn" style="color:var(--accf);background:var(--acc)">Save rating</button></div></dialog>
+<dialog id="dbr"><h2 id="brt">Products</h2><p class="meta" id="brs"></p><div id="brl"></div><form id="fbr" style="display:none"><h3 style="margin:14px 0 0;font-size:16px">Add a product</h3><label>Brand or product name<input name="n" required maxlength="60" placeholder="UltraTech PPC"></label><label>Type or grade (optional)<input name="g" maxlength="30" placeholder="PPC, OPC 53"></label><label>Price in ₹<input name="pv" type="number" min="0" step="any" required></label><label>Per<select name="pu"><option>bag</option><option>kg</option><option>tonne</option><option>piece</option><option>sq ft</option><option>box</option><option>litre</option><option>metre</option><option>load</option><option>cu ft</option></select></label><label>Photo (optional)<input id="brp" type="file" accept="image/*"></label><div class="btns"><button class="p btn" style="color:var(--accf);background:var(--acc)">Add product</button></div></form><div class="btns"><button type="button" id="brx">Close</button></div></dialog>
+<dialog id="dtl"><form id="ftl"><h2>Add a tile</h2><p class="meta">Admin only. A tile adds a new section where people can list businesses or services.</p><label>Tile name<input name="n" required maxlength="40" placeholder="Packers and movers"></label><label>Short description<input name="d" maxlength="80" placeholder="Movers and packers by pincode"></label><label>Icon<select name="i"><option>▣</option><option>◆</option><option>★</option><option>✚</option><option>☎</option><option>✎</option><option>⚙</option><option>⚒</option><option>⚑</option><option>♨</option><option>❖</option><option>☰</option></select></label><label>What does one entry list?<input name="l" maxlength="24" value="listing"></label><div class="btns"><button type="button" id="tlx">Cancel</button><button class="p btn" style="color:var(--accf);background:var(--acc)">Add tile</button></div></form></dialog>
+<dialog id="den"><form id="fen"><h2 id="ent">Add</h2><label>Name<input name="n" required maxlength="80"></label><label>Details (optional)<input name="d" maxlength="120" placeholder="What they offer"></label><label>Area<select name="a" id="ena"></select></label><label>Pincode<input name="pin" required inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="500062"></label><label>Phone<input name="ph" type="tel" required maxlength="16" placeholder="+91 98765 43210"></label><div class="btns"><button type="button" id="enx">Cancel</button><button class="p btn" style="color:var(--accf);background:var(--acc)">Add</button></div></form></dialog>
+<dialog id="dacc"><h2>Account</h2><p class="meta" id="accp"></p><div class="btns" id="accb"></div><p class="note" id="accl"></p><div class="btns"><button type="button" id="accx">Close</button></div></dialog>
+<script type="module" src="/src/main.js"></script>
+</body></html>
