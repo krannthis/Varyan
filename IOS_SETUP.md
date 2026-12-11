@@ -15,7 +15,7 @@ Without a Firebase config the app runs in **demo mode** (sample data, no sign-in
 ## 1. Firebase (free Spark plan is enough to start)
 
 1. Go to console.firebase.google.com, create a project, and pick the Mumbai region (asia-south1) for Firestore and Storage.
-2. Build > **Authentication** > Sign-in method > enable **Phone**. Phone sign-in on iOS needs the Blaze (pay as you go) plan once you go past the small free SMS quota. Add test numbers while developing.
+2. Build > **Authentication** > Sign-in method > enable **Phone**. Real SMS codes are billed per message and need the Blaze (pay as you go) plan; test numbers are free. Full free-plan steps are in `FIREBASE_SETUP.md`. Add test numbers while developing.
 3. Build > **Firestore Database** > Create. Build > **Storage** > Get started.
 4. Project settings > Your apps > add a **Web app**. Copy the config into `src/firebase-config.js`. Also set `SUPPORT_EMAIL` and `LEGAL_URL` there.
 5. Add an **iOS app** with bundle ID `in.varyan.app` (change it everywhere if you pick another). Download `GoogleService-Info.plist`. It goes into Xcode in step 3.

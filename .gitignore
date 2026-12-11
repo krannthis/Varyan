@@ -4,3 +4,7 @@ dist/
 ios/App/Pods
 ios/App/build
 GoogleService-Info.plist
+serviceAccount*.json
+*-firebase-adminsdk-*.json
+data/*.csv
+!data/*.sample.csv
