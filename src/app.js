@@ -271,7 +271,7 @@ let MH={inc:[],pick:{},ven:{},qo:{},ro:{}};
 try{Object.assign(MH,JSON.parse(localStorage.getItem("vyMH")||"{}"))}catch(x){}
 const mhSave=()=>{try{localStorage.setItem("vyMH",JSON.stringify(MH))}catch(x){}};
 const mhPick=k=>{const a=MHP[k]();return a[Math.min(MH.pick[k]||0,a.length-1)]};
-const mhVen=c=>{const U=pc&&!area;return[...vis(DL),...SD].filter(d=>(U?d.pin===pc:(!area||d.a===area))&&d.c===c)};
+const mhVen=c=>{const U=pc&&!area;return[...(typeof vis==="function"?vis(DL):DL),...SD].filter(d=>(U?d.pin===pc:(!area||d.a===area))&&d.c===c)};
 const mhQty=(k,p,sf)=>k==="cem"?Math.ceil(sf*.45*1.025):k==="stl"?Math.ceil(sf*4*1.04/10)*10:k==="snd"?Math.ceil(sf*1.25*1.06*.045):k==="brk"?Math.ceil(sf*6.25*1.075*p.f/10)*10:k==="til"?Math.ceil(sf*1.05*1.065):k==="ele"?Math.ceil(sf*.845/p.len):1;
 const mhLine=k=>{const p=mhPick(k),q=MH.qo[k]>0?MH.qo[k]:mhQty(k,p,estCalc().sf),r=MH.ro[k]>0?MH.ro[k]:p.p;return{p,q,r,t:q*r}};
 const mhSync=()=>{H3.brk=MH.inc.includes("brk")?mhPick("brk").kd:null;H3.til=MH.inc.includes("til")?mhPick("til").kd:null};
