@@ -45,6 +45,8 @@ If no Mac is available, a cloud build service such as Codemagic can build and up
 
 ## 4. App Store
 
+A full step-by-step list is in `APP_STORE_CHECKLIST.md`.
+
 1. Apple Developer Program (about $99/year). A company needs a D-U-N-S number.
 2. App Store Connect > New app. Fill name, subtitle, description, keywords, screenshots (6.9" and 6.5" iPhone), support URL, **privacy policy URL** (host `public/legal.html`, for example on Firebase Hosting), age rating.
 3. **App Privacy** answers: phone number (linked to user, app functionality), user content (listings, photos, ratings), no tracking.
