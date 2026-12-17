@@ -9,6 +9,20 @@ service cloud.firestore {
     function isOwner() { return isAdmin() && roleOf() == 'owner'; }
     function canVerify() { return isAdmin() && roleOf() in ['owner', 'verifier']; }
     function canEditTiles() { return isAdmin() && roleOf() in ['owner', 'editor']; }
+    // Size and shape limits so nobody can store junk or giant values.
+    function txt(v, n) { return v is string && v.size() <= n; }
+    function okListing(d) {
+      return d.keys().hasOnly(['a','t','m','p','s','v','st','ts','owner','ph'])
+        && txt(d.a, 40) && txt(d.t, 120) && d.m in ['buy','rent']
+        && d.p is number && d.p > 0 && d.p < 100000000000
+        && d.s is number && d.s > 0 && d.s < 1000000
+        && d.st == '' && d.ph is list && d.ph.size() <= 10;
+    }
+    function okDealer(d) {
+      return d.keys().hasOnly(['n','c','a','pin','ph','ts','v','owner','upi'])
+        && txt(d.n, 80) && txt(d.c, 20) && txt(d.a, 40) && txt(d.pin, 6) && txt(d.ph, 20)
+        && (!d.keys().hasAny(['upi']) || txt(d.upi, 60));
+    }
     function mine() { return signed() && resource.data.owner == request.auth.uid; }
     function onlyAsksVerification() {
       return request.resource.data.diff(resource.data).affectedKeys().hasOnly(['st']) && request.resource.data.st == 'pending';
@@ -27,26 +41,28 @@ service cloud.firestore {
 
     match /listings/{id} {
       allow read: if true;
-      allow create: if signed() && request.resource.data.owner == request.auth.uid && request.resource.data.v == false;
+      allow create: if signed() && request.resource.data.owner == request.auth.uid && request.resource.data.v == false && okListing(request.resource.data);
       allow update: if canVerify() || (mine() && onlyAsksVerification());
       allow delete: if isAdmin() || mine();
     }
 
     match /dealers/{id} {
       allow read: if true;
-      allow create: if signed() && request.resource.data.owner == request.auth.uid && request.resource.data.v == false;
+      allow create: if signed() && request.resource.data.owner == request.auth.uid && request.resource.data.v == false && okDealer(request.resource.data);
       allow update: if canVerify();
       allow delete: if isAdmin() || mine();
       match /items/{item} {
         allow read: if true;
-        allow create: if signed() && (get(/databases/$(database)/documents/dealers/$(id)).data.owner == request.auth.uid || isAdmin());
+        allow create: if signed() && request.resource.data.keys().size() <= 10 && (get(/databases/$(database)/documents/dealers/$(id)).data.owner == request.auth.uid || isAdmin());
         allow update, delete: if signed() && (get(/databases/$(database)/documents/dealers/$(id)).data.owner == request.auth.uid || isAdmin());
       }
     }
 
     match /entries/{id} {
       allow read: if true;
-      allow create: if signed() && request.resource.data.owner == request.auth.uid;
+      allow create: if signed() && request.resource.data.owner == request.auth.uid
+        && request.resource.data.keys().size() <= 10
+        && txt(request.resource.data.n, 80) && txt(request.resource.data.d, 500);
       allow delete: if isAdmin() || mine();
     }
 
@@ -66,7 +82,8 @@ service cloud.firestore {
 
     // Reports from users (Apple guideline 1.2). Only admins read them, in the console or a future admin screen.
     match /reports/{id} {
-      allow create: if signed() && request.resource.data.by == request.auth.uid;
+      allow create: if signed() && request.resource.data.by == request.auth.uid
+        && request.resource.data.keys().size() <= 5 && txt(request.resource.data.why, 300) && txt(request.resource.data.ref, 120);
       allow read: if canVerify();
       allow update, delete: if canVerify();
     }
