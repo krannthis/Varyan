@@ -8,9 +8,9 @@ The Android project is already in this repo (`android/`), made with Capacitor fr
 - For the Play Store: a **Google Play Console** developer account (one-time fee, about USD 25). New personal accounts have to run a closed test with a minimum number of testers for a minimum time before public release. Check Google's current rules in Play Console on the day.
 
 ## 1. Connect Firebase to the Android app
-1. Firebase console > Project settings > Your apps > **Add app > Android**.
-2. Package name: `in.varyan.app`. Nickname: `varyan-android`. Register.
-3. Download **google-services.json** and put it in `android/app/`. It is ignored by git on purpose; keep it only on your computer.
+1. The Android app `varyan-android` (package `in.varyan.app`) is already registered in the Firebase project `varyan-75ebb`. If you ever need to redo it: Project settings > Your apps > **Add app > Android**.
+2. Package name must stay `in.varyan.app` (it matches `android/app/build.gradle`).
+3. In Project settings > Your apps > `varyan-android`, click **google-services.json** to download it, and put it in `android/app/`. It is ignored by git on purpose; keep it only on your computer.
 4. Add your signing fingerprints: Project settings > your Android app > **Add fingerprint**. You need the SHA-1 and SHA-256 of every key you build with.
    - Debug key (for testing from Android Studio): in a terminal, `cd android && ./gradlew signingReport` (on Windows `gradlew signingReport`). Copy the SHA-1 and SHA-256 under `Variant: debug`.
    - Release key: see section 4. Also add the **Play app signing** fingerprints from Play Console > Setup > App signing, once you upload to Play.
