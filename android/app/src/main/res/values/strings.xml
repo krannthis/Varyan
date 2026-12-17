@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">VARYAN</string>
+    <string name="title_activity_main">VARYAN</string>
+    <string name="package_name">in.varyan.app</string>
+    <string name="custom_url_scheme">in.varyan.app</string>
+</resources>

@@ -9,10 +9,13 @@
     "sync": "vite build && cap sync ios",
     "ios": "vite build && cap sync ios && cap open ios",
     "import:dealers": "node scripts/import.mjs dealers data/dealers.csv",
-    "import:listings": "node scripts/import.mjs listings data/listings.csv"
+    "import:listings": "node scripts/import.mjs listings data/listings.csv",
+    "sync:android": "vite build && cap sync android",
+    "android": "vite build && cap sync android && cap open android"
   },
   "dependencies": {
     "@capacitor-firebase/authentication": "^8.7.0",
+    "@capacitor/android": "^8.7.1",
     "@capacitor/core": "^8.6.3",
     "@capacitor/ios": "^8.6.3",
     "@fontsource-variable/inter": "^5.3.1",

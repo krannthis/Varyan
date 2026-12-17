@@ -8,3 +8,9 @@ serviceAccount*.json
 *-firebase-adminsdk-*.json
 data/*.csv
 !data/*.sample.csv
+
+# Android: signing keys and the Firebase file stay on your computer
+*.keystore
+*.jks
+android/app/google-services.json
+android/keystore.properties
