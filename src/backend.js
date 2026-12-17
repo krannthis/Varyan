@@ -82,8 +82,10 @@ if (!configured) {
               FirebaseAuthentication.signInWithPhoneNumber({ phoneNumber: num }).catch(() => {});
               verificationId = await got;
             } else {
-              $("rc").innerHTML = "";
-              verifier = new RecaptchaVerifier(auth, $("rc"), { size: "invisible" });
+              if (verifier) { try { verifier.clear(); } catch (e) {} verifier = null; }
+              const host = $("rc"); host.innerHTML = "";
+              const slot = document.createElement("div"); host.appendChild(slot);
+              verifier = new RecaptchaVerifier(auth, slot, { size: "invisible" });
               verificationId = (await signInWithPhoneNumber(auth, num, verifier)).verificationId;
             }
             $("lgcl").style.display = "block"; $("lgp").disabled = true; $("lgs").textContent = "Verify";
@@ -99,6 +101,8 @@ if (!configured) {
         } catch (e) {
           $("lge").textContent = (e && e.message) ? e.message.replace("Firebase: ", "") : "Could not send the code.";
           verificationId = null;
+          if (verifier) { try { verifier.clear(); } catch (x) {} verifier = null; }
+          $("rc").innerHTML = "";
         } finally { sending = false; $("lgs").disabled = false; }
       };
       dlg.showModal();
