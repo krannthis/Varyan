@@ -161,6 +161,7 @@ if (!configured) {
     return {
       orderBy: (f, d = "asc") => coll(path, [...qs, orderBy(f, d)]),
       limit: n => coll(path, [...qs, limit(n)]),
+      where: (f, op, v) => coll(path, [...qs, where(f, op, v)]),
       onSnapshot: (ok, err) => onSnapshot(qs.length ? query(collection(fs, path), ...qs) : collection(fs, path), ok, err),
       add: async o => { await need(); return addDoc(collection(fs, path), o); }
     };

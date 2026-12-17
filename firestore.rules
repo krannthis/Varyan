@@ -16,12 +16,13 @@ service cloud.firestore {
         && txt(d.a, 40) && txt(d.t, 120) && d.m in ['buy','rent']
         && d.p is number && d.p > 0 && d.p < 100000000000
         && d.s is number && d.s > 0 && d.s < 1000000
-        && d.st == '' && d.ph is list && d.ph.size() <= 10;
+        && d.st == 'pending' && d.ph is list && d.ph.size() <= 10;
     }
     function okDealer(d) {
-      return d.keys().hasOnly(['n','c','a','pin','ph','ts','v','owner','upi'])
+      return d.keys().hasOnly(['n','c','a','pin','ph','ts','v','owner','upi','st','rn'])
         && txt(d.n, 80) && txt(d.c, 20) && txt(d.a, 40) && txt(d.pin, 6) && txt(d.ph, 20)
-        && (!d.keys().hasAny(['upi']) || txt(d.upi, 60));
+        && d.st == 'pending' && (!d.keys().hasAny(['upi']) || txt(d.upi, 60))
+        && (!d.keys().hasAny(['rn']) || txt(d.rn, 40));
     }
     function mine() { return signed() && resource.data.owner == request.auth.uid; }
     function onlyAsksVerification() {
@@ -39,15 +40,16 @@ service cloud.firestore {
       allow delete: if isOwner() && uid != request.auth.uid;
     }
 
+    // Nothing is public until a verifier approves it (v == true). Owners can always see their own submissions.
     match /listings/{id} {
-      allow read: if true;
+      allow read: if resource.data.v == true || mine() || isAdmin();
       allow create: if signed() && request.resource.data.owner == request.auth.uid && request.resource.data.v == false && okListing(request.resource.data);
       allow update: if canVerify() || (mine() && onlyAsksVerification());
       allow delete: if isAdmin() || mine();
     }
 
     match /dealers/{id} {
-      allow read: if true;
+      allow read: if resource.data.v == true || mine() || isAdmin();
       allow create: if signed() && request.resource.data.owner == request.auth.uid && request.resource.data.v == false && okDealer(request.resource.data);
       allow update: if canVerify();
       allow delete: if isAdmin() || mine();

@@ -23,3 +23,7 @@ An app that runs in a phone or browser can always be read by someone who wants t
 - Not tested against a real Firebase project yet: test the rules in the Firebase console Rules Playground, or with the emulator, before launch.
 - `npm audit` lists high-severity items in build tools (`tar` in the Capacitor CLI and `grpc-js` in the import script). They run only on your computer while building or importing, and are not shipped inside the app. Update them when the maintainers publish fixes. The fix that npm offers now would upgrade the Firebase SDK itself, so do it only with a full test.
 - Before launch, a paid security review or penetration test is worth it if you will hold real users' data.
+
+## Approval before listing
+
+Every property, business and professional (broker, lawyer, valuer) starts as `pending` and `v == false`. Firestore rules only let the public read documents with `v == true`; owners also read their own, and admins read everything. An owner or verifier approves (`v: true`) or rejects (`st: 'rejected'`) from Account > Admin panel. After changing these rules, publish them in the Firebase console (Firestore > Rules).

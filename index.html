@@ -82,12 +82,13 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
  <div class="btns"><button type="button" id="cx">Cancel</button><button class="p btn" style="color:var(--accf);background:var(--acc)">Add listing</button></div>
 </form></dialog>
 <dialog id="dlb"><form method="dialog" id="fb">
- <h2>Add your business</h2>
+ <h2>List your business or profession</h2><p class="meta">An admin checks every new listing before it appears in the app.</p>
  <label>Business or professional name<input name="n" required maxlength="80"></label>
  <label>Category<select name="c" id="bc"></select></label>
  <label>Area<select name="a" id="ba"></select></label>
  <label>Pincode<input name="pin" required inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="500075"></label>
  <label>Phone<input name="ph" type="tel" required maxlength="16" placeholder="+91 98765 43210"></label>
+ <label id="rnl">Registration number<input name="rn" id="rni" maxlength="40" placeholder="Shown to the admin who approves you"></label>
  <label>UPI ID for payments (optional)<input name="upi" maxlength="60" placeholder="name@bank" autocapitalize="off"></label>
  <div class="btns"><button type="button" id="cb">Cancel</button><button class="p btn" style="color:var(--accf);background:var(--acc)">Add</button></div>
 </form></dialog>
@@ -97,6 +98,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 <dialog id="dtl"><form id="ftl"><h2>Add a tile</h2><p class="meta">Admin only. A tile adds a new section where people can list businesses or services.</p><label>Tile name<input name="n" required maxlength="40" placeholder="Packers and movers"></label><label>Short description<input name="d" maxlength="80" placeholder="Movers and packers by pincode"></label><label>Icon<select name="i"><option>▣</option><option>◆</option><option>★</option><option>✚</option><option>☎</option><option>✎</option><option>⚙</option><option>⚒</option><option>⚑</option><option>♨</option><option>❖</option><option>☰</option></select></label><label>What does one entry list?<input name="l" maxlength="24" value="listing"></label><div class="btns"><button type="button" id="tlx">Cancel</button><button class="p btn" style="color:var(--accf);background:var(--acc)">Add tile</button></div></form></dialog>
 <dialog id="den"><form id="fen"><h2 id="ent">Add</h2><label>Name<input name="n" required maxlength="80"></label><label>Details (optional)<input name="d" maxlength="120" placeholder="What they offer"></label><label>Area<select name="a" id="ena"></select></label><label>Pincode<input name="pin" required inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="500062"></label><label>Phone<input name="ph" type="tel" required maxlength="16" placeholder="+91 98765 43210"></label><div class="btns"><button type="button" id="enx">Cancel</button><button class="p btn" style="color:var(--accf);background:var(--acc)">Add</button></div></form></dialog>
 <dialog id="dadm"><h2>Admin panel</h2><div id="admb"></div><div class="btns"><button type="button" id="admx">Close</button></div></dialog>
+<dialog id="dmy"><h2>My submissions</h2><p class="meta">Everything you added, and whether an admin has approved it.</p><div id="dmyb"></div><div class="btns"><button type="button" id="dmyx">Close</button></div></dialog>
 <dialog id="dacc"><h2>Account</h2><p class="meta" id="accp"></p><div class="btns" id="accb"></div><p class="note" id="accl"></p><div class="btns"><button type="button" id="accx">Close</button></div></dialog>
 <script type="module" src="/src/main.js"></script>
 </body></html>
