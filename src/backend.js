@@ -4,7 +4,7 @@ import { initializeApp } from "firebase/app";
 import {
   initializeAuth, indexedDBLocalPersistence, browserLocalPersistence, onAuthStateChanged, signOut,
   deleteUser, signInWithCredential, reauthenticateWithCredential, PhoneAuthProvider,
-  signInWithPhoneNumber, RecaptchaVerifier
+  signInWithPhoneNumber, RecaptchaVerifier, GoogleAuthProvider, signInWithPopup, reauthenticateWithPopup
 } from "firebase/auth";
 import {
   initializeFirestore, persistentLocalCache, collection, doc, query, orderBy, limit, onSnapshot,
@@ -41,6 +41,7 @@ if (!configured) {
       <h1>Discover. Verify. Own.</h1><p>Verified listings, local government offices and construction costs in one place.</p></div>
       <form method="dialog" id="lgf" class="lgmain">
       <h2 id="lgt">Sign in to VARYAN</h2>
+      ${native ? "" : `<button type="button" id="lgg" class="btn" style="width:100%;justify-content:center;font-weight:600">Continue with Google (free)</button><p class="meta" style="text-align:center;margin:8px 0">or use your mobile number</p>`}
       <p class="meta" id="lgm">Enter your mobile number. We will text you a 6-digit code.</p>
       <label>Mobile number<input id="lgp" type="tel" inputmode="tel" autocomplete="tel" value="+91 " maxlength="18"></label>
       <label id="lgcl" style="display:none">6-digit code<input id="lgc" inputmode="numeric" autocomplete="one-time-code" maxlength="6"></label>
@@ -64,6 +65,7 @@ if (!configured) {
       let verificationId = null, sending = false, verifier = null, handle = null;
       const done = fn => { if (handle) handle.remove(); if (verifier) { try { verifier.clear(); } catch (e) {} } $("rc").innerHTML = ""; dlg.close(); fn(); };
       $("lgx").onclick = () => done(() => reject(new Error("cancelled")));
+      if ($("lgg")) $("lgg").onclick = () => done(() => resolve("google"));
       dlg.oncancel = e => { e.preventDefault(); $("lgx").click(); };
       $("lgs").onclick = async () => {
         $("lge").textContent = "";
@@ -115,7 +117,7 @@ if (!configured) {
     if (auth.currentUser) return auth.currentUser.uid;
     if (!pending) {
       pending = phoneCredential("Sign in to continue")
-        .then(c => signInWithCredential(auth, c))
+        .then(c => c === "google" ? signInWithPopup(auth, new GoogleAuthProvider()) : signInWithCredential(auth, c))
         .then(r => r.user.uid)
         .finally(() => { pending = null; });
     }
@@ -127,7 +129,8 @@ if (!configured) {
     const u = auth.currentUser; if (!u) return;
     const uid = u.uid;
     // A fresh sign-in is required by Firebase before deleting an account.
-    await reauthenticateWithCredential(u, await phoneCredential("Confirm it is you"));
+    if (u.providerData.some(p => p.providerId === "google.com")) await reauthenticateWithPopup(u, new GoogleAuthProvider());
+    else await reauthenticateWithCredential(u, await phoneCredential("Confirm it is you"));
     for (const c of ["dealers"]) {
       const mine = await getDocs(query(collection(fs, c), where("owner", "==", uid)));
       for (const d of mine.docs) { await deleteAll(collection(fs, c + "/" + d.id + "/items")); await deleteDoc(d.ref); }
@@ -155,7 +158,7 @@ if (!configured) {
       } catch (e) { return ""; }
     },
     onChange: cb => onAuthStateChanged(auth, cb),
-    phone: () => (auth.currentUser && auth.currentUser.phoneNumber) || "",
+    phone: () => (auth.currentUser && (auth.currentUser.phoneNumber || auth.currentUser.email)) || "",
     require: need,
     signOut: () => signOut(auth),
     remove: deleteAccount
