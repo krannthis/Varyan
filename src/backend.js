@@ -141,6 +141,15 @@ if (!configured) {
       if (!auth.currentUser) return false;
       try { return (await getDoc(doc(fs, "admins/" + auth.currentUser.uid))).exists(); } catch (e) { return false; }
     },
+    role: async () => {
+      if (!auth.currentUser) return "";
+      try {
+        const s = await getDoc(doc(fs, "admins/" + auth.currentUser.uid));
+        if (!s.exists()) return "";
+        const r = s.data().role;
+        return ["owner", "verifier", "editor"].includes(r) ? r : "owner";
+      } catch (e) { return ""; }
+    },
     onChange: cb => onAuthStateChanged(auth, cb),
     phone: () => (auth.currentUser && auth.currentUser.phoneNumber) || "",
     require: need,

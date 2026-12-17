@@ -20,7 +20,7 @@ Without a Firebase config the app runs in **demo mode** (sample data, no sign-in
 4. Project settings > Your apps > add a **Web app**. Copy the config into `src/firebase-config.js`. Also set `SUPPORT_EMAIL` and `LEGAL_URL` there.
 5. Add an **iOS app** with bundle ID `in.varyan.app` (change it everywhere if you pick another). Download `GoogleService-Info.plist`. It goes into Xcode in step 3.
 6. Deploy the rules: `npm i -g firebase-tools && firebase login && firebase use --add && firebase deploy --only firestore:rules,storage`.
-7. **Make yourself admin**: sign in once in the app, copy your user ID from Authentication > Users, then in Firestore create the document `admins/<your uid>` (any field). Admins can approve verifications and add or remove tiles.
+7. **Make yourself admin**: sign in once in the app, copy your user ID from Authentication > Users, then in Firestore create the document `admins/<your uid>` with the field `role` = `owner`. Add others later from Account > Admin panel. Admins can approve verifications and add or remove tiles.
 
 ## 2. Build the web code and add iOS (needs a Mac with Xcode)
 

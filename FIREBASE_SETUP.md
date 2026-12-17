@@ -23,8 +23,15 @@ firebase deploy --only firestore:rules,storage
 ```
 (If Storage is not set up, use `--only firestore:rules`.)
 
-## 4. Make yourself admin
-Open the app, sign in once, then copy your user ID from **Authentication > Users**. In **Firestore Database** create the collection `admins` with a document whose ID is that user ID (add any field, for example `a: true`). Admins can mark listings and vendors Verified and add tiles.
+## 4. Make yourself the first owner
+Open the app, sign in once, then copy your user ID (in the app: Account > Copy my user ID, or from **Authentication > Users**). In **Firestore Database** create the collection `admins` with a document whose ID is that user ID, and add the field `role` = `owner` (text).
+
+After that, add your team from inside the app: **Account > Admin panel > Team**. Ask each person to sign in, tap **Copy my user ID** and send it to you. Roles:
+- **Owner**: everything, and manages the team. You cannot remove yourself, so there is always an owner.
+- **Verifier**: verifies listings, handles reports.
+- **Editor**: adds and removes tiles on the home screen.
+
+Run `firebase deploy --only firestore:rules` again after updating the app, because the rules changed.
 
 ## 5. Publish
 Push to `main`. The GitHub Pages workflow rebuilds https://krannthis.github.io/Varyan/ in a few minutes.
