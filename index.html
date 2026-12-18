@@ -89,7 +89,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
  <label>Pincode<input name="pin" required inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="500075"></label>
  <label>Phone<input name="ph" type="tel" required maxlength="16" placeholder="+91 98765 43210"></label>
  <label id="rnl">Registration number<input name="rn" id="rni" maxlength="40" placeholder="Shown to the admin who approves you"></label>
- <label id="phl">Photo (optional, brokers, lawyers and valuers)<input id="phi" type="file" accept="image/*"><span class="meta">Shown on your listing. By adding a photo you agree it may be shown in the app. An admin checks it before approval.</span></label>
+ <label id="phl">Photo (optional, brokers, lawyers and valuers)<span class="meta">Choose from gallery</span><input id="phi" type="file" accept="image/*"><span class="meta">Or take a selfie</span><input id="phc" type="file" accept="image/*" capture="user"><span class="meta">Shown on your listing. By adding a photo you agree it may be shown in the app. An admin checks it before approval.</span></label>
  <label>UPI ID for payments (optional)<input name="upi" maxlength="60" placeholder="name@bank" autocapitalize="off"></label>
  <div class="btns"><button type="button" id="cb">Cancel</button><button class="p btn" style="color:var(--accf);background:var(--acc)">Add</button></div>
 </form></dialog>
