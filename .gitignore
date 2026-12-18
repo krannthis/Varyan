@@ -14,3 +14,6 @@ data/*.csv
 *.jks
 android/app/google-services.json
 android/keystore.properties
+
+# Firebase CLI deploy cache
+.firebase/
