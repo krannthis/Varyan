@@ -13,4 +13,4 @@ export const firebaseConfig = {
 export const SUPPORT_EMAIL = "support@YOUR_DOMAIN";
 
 // Public web address of your hosted privacy policy and terms (see public/legal.html). Apple requires one.
-export const LEGAL_URL = "https://krannthis.github.io/Varyan/legal.html";
+export const LEGAL_URL = "https://varyan-75ebb.web.app/legal.html";

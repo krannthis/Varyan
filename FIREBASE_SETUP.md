@@ -34,7 +34,7 @@ After that, add your team from inside the app: **Account > Admin panel > Team**.
 Run `firebase deploy --only firestore:rules` again after updating the app, because the rules changed.
 
 ## 5. Publish
-Push to `main`. The GitHub Pages workflow rebuilds https://krannthis.github.io/Varyan/ in a few minutes.
+Build and deploy with `npm run build && firebase deploy --only hosting` (see HOSTING.md). The site is https://varyan-75ebb.web.app.
 
 ## 6. Add many vendors and properties at once
 1. In Firebase **Project settings > Service accounts > Generate new private key.** Save the file outside this folder (it gives full access to your database, so never commit or share it).
