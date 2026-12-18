@@ -1,6 +1,6 @@
 # VARYAN: Discover. Verify. Own.
 
-Property discovery app: listings (buy/rent), brokers, property lawyers, valuers,
+Property discovery app: listings (buy/rent), real estate agents, property lawyers, valuers,
 government offices and construction suppliers by area and pincode, with dealer
 brands, prices, ratings, a documents checklist and admin-managed tiles.
 

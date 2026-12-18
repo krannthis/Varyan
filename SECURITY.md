@@ -26,4 +26,4 @@ An app that runs in a phone or browser can always be read by someone who wants t
 
 ## Approval before listing
 
-Every property, business and professional (broker, lawyer, valuer) starts as `pending` and `v == false`. Firestore rules only let the public read documents with `v == true`; owners also read their own, and admins read everything. An owner or verifier approves (`v: true`) or rejects (`st: 'rejected'`) from Account > Admin panel. After changing these rules, publish them in the Firebase console (Firestore > Rules).
+Every property, business and professional (real estate agent, lawyer, valuer) starts as `pending` and `v == false`. Firestore rules only let the public read documents with `v == true`; owners also read their own, and admins read everything. An owner or verifier approves (`v: true`) or rejects (`st: 'rejected'`) from Account > Admin panel. After changing these rules, publish them in the Firebase console (Firestore > Rules).
