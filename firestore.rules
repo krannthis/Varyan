@@ -19,10 +19,11 @@ service cloud.firestore {
         && d.st == 'pending' && d.ph is list && d.ph.size() <= 10;
     }
     function okDealer(d) {
-      return d.keys().hasOnly(['n','c','a','pin','ph','ts','v','owner','upi','st','rn'])
+      return d.keys().hasOnly(['n','c','a','pin','ph','ts','v','owner','upi','st','rn','img'])
         && txt(d.n, 80) && txt(d.c, 20) && txt(d.a, 40) && txt(d.pin, 6) && txt(d.ph, 20)
         && d.st == 'pending' && (!d.keys().hasAny(['upi']) || txt(d.upi, 60))
-        && (!d.keys().hasAny(['rn']) || txt(d.rn, 40));
+        && (!d.keys().hasAny(['rn']) || txt(d.rn, 40))
+        && (!d.keys().hasAny(['img']) || (txt(d.img, 40000) && d.img.matches('^data:image/jpeg;base64,.*')));
     }
     function mine() { return signed() && resource.data.owner == request.auth.uid; }
     function onlyAsksVerification() {
