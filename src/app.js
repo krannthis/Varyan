@@ -40,6 +40,7 @@ const QK={agent:"real estate agents",lawyer:"property lawyers advocates",valuer:
 const mapCard=k=>{const q=(k==="build"&&CAT?(CATS.find(c=>c[0]===CAT)||[0,""])[1]+" dealers":QK[k])+(pc&&!area?" near "+pc+" "+pcCity():" near ECIL Kushaiguda Hyderabad 500062");return `<article class="card"><strong>Local listings near PIN ${pc&&!area?pc:"500062"}</strong><div class="meta">Real businesses with phone numbers, hours and reviews, live from Google Maps. Check licences before you hire.</div><div class="btns"><a class="p" href="${gm(q)}" target="_blank" rel="noopener noreferrer">Open in Google Maps</a></div></article>`};
 function render(){
  $("nav").innerHTML=chips(NAV.concat(TL.map(t=>["x:"+t.id,esc(t.n),esc(t.i||"▣")])),tab,"data-t");
+ {const c=NAV.concat(TL.map(t=>["x:"+t.id,t.n,t.i||"▣"])).find(n=>n[0]===tab);$("mnl").textContent=c?c[1]:"Menu"}
  pkDraw();
  const U=pc&&!area,fp=U?[]:[...vis(L),...SP()].filter(p=>!area||p.a===area);let h="";
  if(tab==="home"){
@@ -541,6 +542,8 @@ $("tlx").onclick=()=>$("dtl").close();
 $("ftl").onsubmit=async e=>{e.preventDefault();if(!isT()||!DB)return;const f=new FormData(e.target);try{await DB.collection("tiles").add({n:f.get("n").trim(),d:f.get("d").trim(),i:f.get("i"),l:(f.get("l")||"listing").trim(),ts:Date.now(),owner:UID});$("dtl").close()}catch(x){alert("Could not add the tile. Only admins can do this.")}};
 $("enx").onclick=()=>$("den").close();
 $("fen").onsubmit=async e=>{e.preventDefault();if(!DB){alert("Sign-in is not available in demo mode.");return}const f=new FormData(e.target);try{await need();const o={tile:tab.slice(2),n:f.get("n").trim(),d:f.get("d").trim(),a:f.get("a"),pin:f.get("pin"),ph:f.get("ph").replace(/[^\d+]/g,""),owner:UID,ts:Date.now()};await DB.collection("entries").add(o);e.target.reset();$("den").close()}catch(x){if(!/cancelled/.test(String(x&&x.message)))alert("Could not save. Please sign in and try again.")}};
+$("mnu").onclick=()=>{const o=$("nav").classList.toggle("open");$("mnu").setAttribute("aria-expanded",String(o))};
+$("nav").addEventListener("click",e=>{if(e.target.closest("button")){$("nav").classList.remove("open");$("mnu").setAttribute("aria-expanded","false")}});
 let PINDB=null,PKST=-1;
 import("./pins.json").then(m=>{PINDB={};m.default.forEach(r=>{PINDB[r[0]]=r});render()}).catch(()=>{});
 const pcCity=()=>{const r=PINDB&&PINDB[pc];return r?r[2]:"Hyderabad"};
