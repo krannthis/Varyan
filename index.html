@@ -62,13 +62,20 @@ dialog::backdrop{background:#0008}
 dialog label{display:block;font-size:14px;color:var(--mute);margin-top:10px}
 dialog input,dialog select{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px;margin-top:3px}
 input,select{font-size:16px}
+.pst{font:inherit;font-size:14px;cursor:pointer;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;text-align:left}.pst[aria-pressed=true]{border:2px solid var(--acc);padding:9px 11px}
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 </style></head><body>
 <div class="top">
  <div class="brand"><div class="logo"><svg viewBox="0 0 120 120" width="30" height="30" role="img" aria-label="VARYAN"><rect width="120" height="120" rx="28" fill="#3a3fd1"/><path d="M60 106 C34 78 30 62 30 50 a30 30 0 0 1 60 0 c0 12 -4 28 -30 56 Z" fill="#fff"/><path d="M46 50 L57 62 L76 38" stroke="#0d7a55" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></div><b>VARYAN</b><small>Discover. Verify. Own.</small><button class="accb" id="acc">Sign in</button></div>
  <div class="chips nav" id="nav"></div>
- <div class="chips" id="areas"></div>
- <div style="padding:0 16px 8px"><select id="pinsel" aria-label="Choose an area or Hyderabad pincode" style="width:100%;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 12px"></select></div>
+ <div style="padding:0 16px 8px" id="pk">
+  <div style="display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:0 12px"><span aria-hidden="true">🔍</span><input id="pq" type="search" inputmode="search" autocomplete="off" placeholder="Type your pincode, area or city" aria-label="Search by pincode, area or city" style="border:0;background:transparent;margin:0;flex:1;font:inherit;color:var(--ink);padding:11px 0;outline:0"></div>
+  <div id="pqd" style="display:none;margin-top:4px;border:1px solid var(--line);background:var(--card);border-radius:10px;max-height:260px;overflow:auto"></div>
+  <button id="pdet" type="button" style="border:0;background:transparent;color:var(--acc);font:inherit;padding:8px 0;cursor:pointer">📍 Detect my location</button>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button id="pst0" type="button" class="pst">📍 Telangana</button><button id="pst1" type="button" class="pst">📍 Andhra Pradesh</button></div>
+  <div class="meta" id="pmsg" style="min-height:16px;margin-top:6px"></div>
+  <div class="meta" id="psel" style="margin-top:2px"></div>
+ </div>
 </div>
 <main id="view"></main>
 <dialog id="dlg"><form method="dialog" id="f">
