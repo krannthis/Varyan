@@ -21,6 +21,7 @@ body{margin:0;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-a
 .chips button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:18px;padding:7px 13px;font:inherit;font-size:14px}
 .chips button[aria-pressed=true]{background:var(--acc);color:var(--accf);border-color:var(--acc)}
 .chips.nav button{border-radius:8px}
+@media(min-width:900px){#mnuw{display:none}.vnav{display:flex!important;position:fixed;left:16px;top:76px;width:210px;padding:0!important;z-index:4}#pk{margin-left:226px;max-width:560px}main{padding-left:226px}}
 .vnav{display:none;flex-direction:column;overflow:visible}.vnav.open{display:flex}.vnav button{width:100%;text-align:left;padding:11px 13px}
 main{max-width:680px;margin:0 auto;padding:14px 16px 40px;display:grid;gap:12px}
 .hero{background:var(--hero);color:var(--herof);border-radius:18px;padding:22px 18px}
@@ -68,7 +69,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 </style></head><body>
 <div class="top">
  <div class="brand"><div class="logo"><svg viewBox="0 0 120 120" width="30" height="30" role="img" aria-label="VARYAN"><rect width="120" height="120" rx="28" fill="#3a3fd1"/><path d="M60 106 C34 78 30 62 30 50 a30 30 0 0 1 60 0 c0 12 -4 28 -30 56 Z" fill="#fff"/><path d="M46 50 L57 62 L76 38" stroke="#0d7a55" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></div><b>VARYAN</b><small>Discover. Verify. Own.</small><button class="accb" id="acc">Sign in</button></div>
- <div style="padding:6px 16px 0"><button id="mnu" type="button" aria-expanded="false" aria-controls="nav" style="width:100%;display:flex;align-items:center;gap:10px;font:inherit;font-size:15px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer"><span aria-hidden="true">☰</span><b id="mnl">Menu</b><span style="margin-left:auto" aria-hidden="true">▾</span></button></div>
+ <div id="mnuw" style="padding:6px 16px 0"><button id="mnu" type="button" aria-expanded="false" aria-controls="nav" style="width:100%;display:flex;align-items:center;gap:10px;font:inherit;font-size:15px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer"><span aria-hidden="true">☰</span><b id="mnl">Menu</b><span style="margin-left:auto" aria-hidden="true">▾</span></button></div>
  <div class="chips nav vnav" id="nav"></div>
  <div style="padding:0 16px 8px" id="pk">
   <div style="display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:0 12px"><span aria-hidden="true">🔍</span><input id="pq" type="search" inputmode="search" autocomplete="off" placeholder="Type your pincode, area or city" aria-label="Search by pincode, area or city" style="border:0;background:transparent;margin:0;flex:1;font:inherit;color:var(--ink);padding:11px 0;outline:0"></div>
